@@ -8,8 +8,34 @@ fn greet_world() {
     }
 }
 
+struct MyStruct {
+    g: i32
+}
+fn basic_variables() {
+    let mut x = 5;
+    println!("{}", x);
+    x = 6;
+    println!("{}", x);
+
+    // 会警告x未使用
+    let x = 5;
+    let _y = 6;
+
+    // a = true不可变,b=false可变
+    let (a, mut b): (bool, bool) = (true, false);
+    b = true;
+    assert_eq!(true, b);
+
+    let (c, d, e, f, g);
+    (c, d) = (1, 2);
+    [e, .., f, _] = [1, 2, 3, 4, 5];
+    MyStruct { g, .. } = MyStruct { g: 5 };
+    assert_eq!([1, 2, 1, 4, 5], [c, d, e, f, g]);
+}
+
+
 fn main() {
-    // maingreet_world();
+    greet_world();
     let penguin_data = "common name,length (cm)
    Little penguin,33
    Yellow-eyed penguin,65
@@ -41,4 +67,5 @@ fn main() {
             println!("{} : {}", name, length);
         }
     }
+    basic_variables();
 }
